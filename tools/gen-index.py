@@ -137,6 +137,8 @@ def build_entry(root, name, version, platform, release_tag="v1.2.0"):
     }
     if m.get("description"):
         entry["description"] = m["description"]
+    if m.get("license"):
+        entry["license"] = m["license"]
     if m.get("sniff.ext"):
         entry["sniff_ext"] = m["sniff.ext"]
 

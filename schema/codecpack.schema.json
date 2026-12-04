@@ -209,6 +209,10 @@
       "type": "string",
       "description": "One-line human summary for `invfs-pack search`."
     },
+    "license": {
+      "type": "string",
+      "description": "SPDX license expression covering the pack metadata/first-party code and any bundled third-party payload or helper binary."
+    },
     "payload.version": {
       "type": "string",
       "description": "WP619: upstream tool version pinned by this fat pack (e.g. \"5.8.1\"). Exact pin; no ranges."

@@ -22,6 +22,7 @@ name = flacr
 version = 1.1.0
 pack_version = 1
 min_read = 0.3.0
+license = GPL-2.0-only AND GPL-2.0-or-later
 algo = 7
 codec_id = INVFS_ALGO_FLACR
 format_id = flac

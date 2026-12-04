@@ -32,6 +32,7 @@
       "manifest": "codecpacks/7z-tools/1.0.0/manifest",
       "sha256": "codecpacks/7z-tools/1.0.0/sha256",
       "description": "Standalone static 7zz CLI tool for 7-Zip archives",
+      "license": "GPL-2.0-only AND LGPL-2.1-or-later",
       "bundle": {
         "file": "7z-tools-1.0.0.ivpack",
         "size": 3772315,
@@ -75,6 +76,7 @@
       ],
       "manifest": "codecpacks/ape/1.0.0/manifest",
       "sha256": "codecpacks/ape/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "ape"
       ],
@@ -121,6 +123,7 @@
       ],
       "manifest": "codecpacks/ape/1.1.0/manifest",
       "sha256": "codecpacks/ape/1.1.0/sha256",
+      "license": "GPL-2.0-only AND BSD-3-Clause",
       "sniff_ext": [
         "ape",
         "wav"
@@ -165,6 +168,7 @@
       "recommends": [],
       "manifest": "codecpacks/ext4fs/1.0.0/manifest",
       "sha256": "codecpacks/ext4fs/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "ext4",
         "ext4img"
@@ -209,6 +213,7 @@
       "recommends": [],
       "manifest": "codecpacks/fatfs/1.0.0/manifest",
       "sha256": "codecpacks/fatfs/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "img",
         "fat",
@@ -258,6 +263,7 @@
       ],
       "manifest": "codecpacks/flacr/1.0.0/manifest",
       "sha256": "codecpacks/flacr/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "flac"
       ],
@@ -304,6 +310,7 @@
       ],
       "manifest": "codecpacks/flacr/1.1.0/manifest",
       "sha256": "codecpacks/flacr/1.1.0/sha256",
+      "license": "GPL-2.0-only AND GPL-2.0-or-later",
       "sniff_ext": [
         "flac",
         "wav"
@@ -347,6 +354,7 @@
       "recommends": [],
       "manifest": "codecpacks/iso9660/1.0.0/manifest",
       "sha256": "codecpacks/iso9660/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "iso",
         "udf"
@@ -395,6 +403,7 @@
       "recommends": [],
       "manifest": "codecpacks/jxl/1.0.0/manifest",
       "sha256": "codecpacks/jxl/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "bundle": {
         "file": "jxl-1.0.0.ivpack",
         "size": 13448317,
@@ -444,6 +453,7 @@
       "manifest": "codecpacks/jxl-tools/1.0.0/manifest",
       "sha256": "codecpacks/jxl-tools/1.0.0/sha256",
       "description": "Standalone static cjxl and djxl CLI tools for JPEG XL",
+      "license": "GPL-2.0-only AND BSD-3-Clause",
       "bundle": {
         "file": "jxl-tools-1.0.0.ivpack",
         "size": 12671033,
@@ -488,6 +498,7 @@
       "recommends": [],
       "manifest": "codecpacks/nbli/1.0.0/manifest",
       "sha256": "codecpacks/nbli/1.0.0/sha256",
+      "license": "GPL-2.0-only AND GPL-3.0-only",
       "bundle": {
         "file": "nbli-1.0.0.ivpack",
         "size": 997188,
@@ -528,6 +539,7 @@
       "recommends": [],
       "manifest": "codecpacks/ntfs/1.0.0/manifest",
       "sha256": "codecpacks/ntfs/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "ntfs"
       ],
@@ -573,6 +585,7 @@
       "recommends": [],
       "manifest": "codecpacks/p7z/1.0.0/manifest",
       "sha256": "codecpacks/p7z/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "7z"
       ],
@@ -621,6 +634,7 @@
       "recommends": [],
       "manifest": "codecpacks/qcow2/1.0.0/manifest",
       "sha256": "codecpacks/qcow2/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "qcow2"
       ],
@@ -666,6 +680,7 @@
       "recommends": [],
       "manifest": "codecpacks/raw_image/1.0.0/manifest",
       "sha256": "codecpacks/raw_image/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "dcm",
         "pgm",
@@ -707,6 +722,7 @@
       "recommends": [],
       "manifest": "codecpacks/rawdisk/1.0.0/manifest",
       "sha256": "codecpacks/rawdisk/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "img",
         "raw"
@@ -753,6 +769,7 @@
       "recommends": [],
       "manifest": "codecpacks/splt_test/1.0.0/manifest",
       "sha256": "codecpacks/splt_test/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "splt"
       ],
@@ -789,6 +806,7 @@
       "recommends": [],
       "manifest": "codecpacks/vdi/1.0.0/manifest",
       "sha256": "codecpacks/vdi/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "vdi"
       ],
@@ -835,6 +853,7 @@
       ],
       "manifest": "codecpacks/wavpack/1.0.0/manifest",
       "sha256": "codecpacks/wavpack/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "wv"
       ],
@@ -886,6 +905,7 @@
       ],
       "manifest": "codecpacks/wavpack/1.1.0/manifest",
       "sha256": "codecpacks/wavpack/1.1.0/sha256",
+      "license": "GPL-2.0-only AND BSD-3-Clause",
       "sniff_ext": [
         "wv",
         "wav"
@@ -934,6 +954,7 @@
       "recommends": [],
       "manifest": "codecpacks/wim/1.0.0/manifest",
       "sha256": "codecpacks/wim/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "wim",
         "esd"
@@ -978,6 +999,7 @@
       "recommends": [],
       "manifest": "codecpacks/xfs/1.0.0/manifest",
       "sha256": "codecpacks/xfs/1.0.0/sha256",
+      "license": "GPL-2.0-only",
       "sniff_ext": [
         "xfs",
         "xfsimg"

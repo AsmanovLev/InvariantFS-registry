@@ -38,6 +38,7 @@
         "depends": { "type": "array", "items": { "type": "string" } },
         "recommends": { "type": "array", "items": { "type": "string" } },
         "description": { "type": "string" },
+        "license": { "type": "string" },
         "manifest": { "type": "string", "description": "Repo-relative path to the manifest." },
         "sha256": { "type": "string", "description": "Repo-relative path to the per-pack sha256 manifest." },
         "artifacts": {

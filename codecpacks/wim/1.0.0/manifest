@@ -45,6 +45,7 @@ codec_id = 28
 pack_version = 1
 version = 1.0.0
 min_read = 0.3.0
+license = GPL-2.0-only
 generation = 1
 family = container
 category = primary

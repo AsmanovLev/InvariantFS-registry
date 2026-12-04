@@ -22,6 +22,7 @@ name = wavpack
 version = 1.1.0
 pack_version = 1
 min_read = 0.3.0
+license = GPL-2.0-only AND BSD-3-Clause
 algo = 6
 codec_id = INVFS_ALGO_WV
 format_id = wavpack

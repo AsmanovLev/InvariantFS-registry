@@ -3,6 +3,7 @@ name = 7z-tools
 version = 1.0.0
 pack_version = 1
 min_read = 0.3.0
+license = GPL-2.0-only AND LGPL-2.1-or-later
 type = helper
 family = archive
 category = optional

@@ -76,6 +76,7 @@ ignored, unknown keys skipped). `sniff.magic` repeats; a following
 | `encode`/`decode`/`estimate` | codec | argv templates (`{in}` `{out}` `{pack}`) |
 | `enumerate`/`extract`/`strip`/`rebuild`/`map` | container | argv templates |
 | `requires` | no | legacy v1 alias for the comma-joined `depends` list |
+| `license` | no | SPDX license expression for the pack and any bundled payload/binary |
 
 `provides`/`replaces`/`priority` drive alternatives. Installing a second pack
 that provides the same family keeps the first (see the conflict rule below);
@@ -166,4 +167,13 @@ and the external tool is fallback-only. `bin/` is never committed
 
 ## License
 
-GPL-2.0-only (matches the FS).
+First-party code in this repository (`tools/`, `include/`, `schema/`, manifests,
+and first-party helper sources under `codecpacks/`) is licensed under
+**`GPL-2.0-only`** (matches the FS) — see [LICENSE](LICENSE).
+
+Vendored third-party payloads (`codecpacks/*/*/payload/`) and standalone helper
+binaries (`bin/*`, `.ivpack` bundles) remain under their respective upstream
+licenses (`BSD-3-Clause`, `GPL-2.0-or-later`, `GPL-3.0-only`,
+`LGPL-2.1-or-later + BSD-3-Clause`) and are executed strictly out-of-process.
+See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and each pack's `license`
+field.

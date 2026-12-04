@@ -19,6 +19,7 @@ name = qcow2
 version = 1.0.0
 pack_version = 1
 min_read = 0.3.0
+license = GPL-2.0-only
 algo = 22
 codec_id = INVFS_ALGO_QCOW2
 format_id = qcow2
