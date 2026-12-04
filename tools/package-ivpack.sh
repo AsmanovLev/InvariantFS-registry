@@ -43,6 +43,20 @@ done
 OUTDIR="$ROOT/dist/ivpack"
 mkdir -p "$OUTDIR"
 
+EPOCH_DEFAULT="$(git -C "$ROOT" log -1 --format=%ct 2>/dev/null || echo 0)"
+SOURCE_DATE_EPOCH="${SOURCE_DATE_EPOCH:-$EPOCH_DEFAULT}"
+SIGNER="${INVFS_IVPACK_SIGNER:-$ROOT/build/ivpack-sign}"
+SIGN_SPEC=""
+if [ -n "${INVFS_PACK_SIGN_KEY_FILE:-}" ]; then
+    SIGN_SPEC="$INVFS_PACK_SIGN_KEY_FILE"
+elif [ -n "${INVFS_PACK_SIGN_KEY:-}" ]; then
+    SIGN_SPEC="env:INVFS_PACK_SIGN_KEY"
+fi
+if [ -n "$SIGN_SPEC" ] && [ ! -x "$SIGNER" ]; then
+    echo "Error: signing requested but $SIGNER is missing (run make signer)" >&2
+    exit 1
+fi
+
 CC="${CC:-cc}"
 CFLAGS="${CFLAGS:--std=c11 -O2 -Wall -Wextra} -I$ROOT/include"
 
@@ -101,6 +115,13 @@ for dir in codecpacks/*/*; do
     done
     rmdir "$CONTENT/bin" 2>/dev/null || true
 
+    # Optional Ed25519 + BLAKE3 signature over manifest + lib/ + bin/ (WP203).
+    # Must run BEFORE generating sha256 so integrity covers payload files only.
+    if [ -n "$SIGN_SPEC" ]; then
+        "$SIGNER" sign "$CONTENT" "$SIGN_SPEC"
+        echo "  [sig] $name: signed manifest -> manifest.sig"
+    fi
+
     # sha256 covers every entry except itself, paths relative to the
     # archive root so `sha256sum -c sha256` works in an unpacked tree.
     ( cd "$CONTENT" && find . -type f ! -name sha256 -print0 \
@@ -109,8 +130,9 @@ for dir in codecpacks/*/*; do
 
     out="$OUTDIR/${name}-${version}.ivpack"
     rm -f "$out"
-    # -X: no extra file attributes, so the same tree packs to the same bytes.
-    ( cd "$CONTENT" && zip -q -0 -X -r "$out" . )
+    # Pin mtimes and sort paths before zip -0 -X so .ivpack bytes are reproducible.
+    find "$CONTENT" -exec touch -h -d "@$SOURCE_DATE_EPOCH" {} +
+    ( cd "$CONTENT" && find . -mindepth 1 | sed 's|^\./||' | LC_ALL=C sort | zip -q -0 -X -@ "$out" )
     echo "  packaged $name $version -> dist/ivpack/${name}-${version}.ivpack ($(stat -c%s "$out") bytes)"
 
     rm -rf "$STAGE"

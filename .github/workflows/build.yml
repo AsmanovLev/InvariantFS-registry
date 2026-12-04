@@ -30,8 +30,8 @@ jobs:
           # with a warning.
           sudo apt-get install -y libc6-dev || true
 
-      - name: Build manager
-        run: make manager
+      - name: Build manager and signer
+        run: make manager signer
 
       - name: Build helpers statically + refresh index
         run: |
@@ -73,10 +73,51 @@ jobs:
               print(f'{p["name"]:12} {p["version"]:8} {p["family"]:10} {arts}')
           PY
 
+  release:
+    # Tags only + protected environment so PRs never receive signing secrets.
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install toolchain (musl + glibc-static + python3)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y musl-tools python3 libc6-dev || true
+
+      - name: Build manager, signer, helpers, and signed .ivpacks
+        env:
+          INVFS_PACK_SIGN_KEY: ${{ secrets.INVFS_PACK_SIGN_KEY }}
+        run: |
+          make manager signer
+          make helpers
+          make index INVFS_PACK_PLATFORM="$(uname -m)-linux-musl"
+          bash tools/package-release.sh "$(uname -m)-linux-musl"
+          bash tools/package-ivpack.sh
+          if [ -n "$INVFS_PACK_SIGN_KEY" ]; then
+            INVFS_REQUIRE_SIG=1 bash tools/verify-ivpacks.sh
+          else
+            echo "WARNING: INVFS_PACK_SIGN_KEY secret is unset; publishing unsigned .ivpacks" >&2
+            bash tools/verify-ivpacks.sh
+          fi
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            dist/ivpack/*.ivpack
+            dist/index.json
+            build/invfs-pack
+
       - name: Release (tags only)
         # WP609r2: releases carry .ivpack deliverables, never tarballs
         # again (v1.0.0 tarballs stay as frozen history).
-        if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
           files: |

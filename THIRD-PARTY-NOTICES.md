@@ -36,7 +36,13 @@ InvariantFS engine invokes them strictly out-of-process as standalone CLI tools
 | `7z-tools` | `1.0.0` | 7-Zip (`7zz`, v26.05) | `LGPL-2.1-or-later` and `BSD-3-Clause` (with upstream unRAR restriction where applicable) | Copyright 1999–2026 Igor Pavlov. Standalone CLI helperpack. |
 | `jxl-tools` | `1.0.0` | libjxl (`cjxl`, `djxl`, v0.12.0) | `BSD-3-Clause` | Copyright the JPEG XL Project. Standalone CLI helperpack. |
 
-## 3. Source Code Availability
+## 3. Vendored Signing Primitives (`tools/sig/`)
+
+- `tools/sig/ed25519.c`, `tools/sig/ed25519.h` — TweetNaCl 20140427 (Public Domain; Daniel J. Bernstein et al.), with thin InvariantFS hex/API wrappers (`GPL-2.0-only`).
+- `tools/sig/blake3*.c`, `tools/sig/blake3*.h` — BLAKE3 reference C implementation (`CC0-1.0 OR Apache-2.0`).
+- `tools/sig/pack_sig.c`, `tools/sig/pack_sig.h`, `tools/ivpack-sign.c` — first-party InvariantFS code (`GPL-2.0-only`).
+
+## 4. Source Code Availability
 
 For fat packs bundling copyleft binaries (`flacr`, `nbli`), as well as `ape` and
 `wavpack`, the exact corresponding upstream source archives used to build the

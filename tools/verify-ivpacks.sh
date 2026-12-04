@@ -26,9 +26,9 @@ for iv in dist/ivpack/*.ivpack; do
     echo "--- unzip -l:"
     unzip -l "$iv"
 
-    # entry-name contract: top-level manifest + sha256, lib/<name>.so only
-    # under lib/, helpers only under bin/
-    bad="$(unzip -Z1 "$iv" | grep -v '/$' | grep -v -e '^manifest$' -e '^sha256$' -e "^lib/$name\.so\$" -e '^bin/[^/]*$' || true)"
+    # entry-name contract: top-level manifest (+ optional manifest.sig) + sha256,
+    # lib/<name>.so only under lib/, helpers only under bin/
+    bad="$(unzip -Z1 "$iv" | grep -v '/$' | grep -v -e '^manifest$' -e '^manifest\.sig$' -e '^sha256$' -e "^lib/$name\.so\$" -e '^bin/[^/]*$' || true)"
     if [ -n "$bad" ]; then
         echo "ERROR: $base has unexpected entries: $bad"; fail=1
     fi
@@ -37,11 +37,26 @@ for iv in dist/ivpack/*.ivpack; do
     unzip -q -o "$iv" -d "$D"
 
     ( cd "$D" && sha256sum -c sha256 ) || { echo "ERROR: $base sha256 check FAILED"; fail=1; }
+    rm -f "$D/sha256"
 
-    if ! cmp -s "$D/manifest" "codecpacks/$name/$version/manifest"; then
-        echo "ERROR: $base manifest is not verbatim"; fail=1
+    if [ -f "$D/manifest.sig" ]; then
+        if ! cmp -s <(grep -v '^integrity = [0-9a-f]\{64\}$' "$D/manifest") "codecpacks/$name/$version/manifest"; then
+            echo "ERROR: $base manifest (excluding integrity) is not verbatim"; fail=1
+        else
+            echo "manifest: verbatim (signed) OK"
+        fi
+        if [ -x "$ROOT/build/ivpack-sign" ]; then
+            "$ROOT/build/ivpack-sign" verify "$D" || { echo "ERROR: $base Ed25519 signature FAILED"; fail=1; }
+        fi
     else
-        echo "manifest: verbatim OK"
+        if [ "${INVFS_REQUIRE_SIG:-0}" = "1" ]; then
+            echo "ERROR: $base is unsigned (manifest.sig missing)"; fail=1
+        fi
+        if ! cmp -s "$D/manifest" "codecpacks/$name/$version/manifest"; then
+            echo "ERROR: $base manifest is not verbatim"; fail=1
+        else
+            echo "manifest: verbatim OK"
+        fi
     fi
 
     if [ -f "$D/lib/$name.so" ]; then

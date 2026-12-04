@@ -13,15 +13,26 @@ CC      ?= cc
 CFLAGS  ?= -std=gnu11 -O2 -Wall -Wextra
 BIN     ?= build
 
-.PHONY: all manager helpers index check test ivpacks check-ivpacks clean
+.PHONY: all manager signer helpers index check test ivpacks check-ivpacks clean
 
-all: manager helpers index check
+all: manager signer helpers index check
 
 manager: $(BIN)/invfs-pack
+
+signer: $(BIN)/ivpack-sign
 
 $(BIN)/invfs-pack: tools/invfs-pack.c
 	@mkdir -p $(BIN)
 	$(CC) $(CFLAGS) -o $@ $<
+
+SIG_CFLAGS := -std=gnu11 -O2 -Wall -Itools/sig \
+              -DBLAKE3_NO_SSE2 -DBLAKE3_NO_SSE41 -DBLAKE3_NO_AVX2 -DBLAKE3_NO_AVX512
+SIG_SRCS   := tools/ivpack-sign.c tools/sig/pack_sig.c tools/sig/ed25519.c \
+              tools/sig/blake3.c tools/sig/blake3_portable.c tools/sig/blake3_dispatch.c
+
+$(BIN)/ivpack-sign: $(SIG_SRCS)
+	@mkdir -p $(BIN)
+	$(CC) $(SIG_CFLAGS) -o $@ $(SIG_SRCS)
 
 helpers:
 	@command -v musl-gcc >/dev/null 2>&1 && echo "musl-gcc: present" || echo "musl-gcc: absent (will try -static)"
@@ -36,7 +47,7 @@ check:
 test: $(BIN)/invfs-pack
 	bash tools/test-invf-pack.sh
 
-ivpacks: helpers
+ivpacks: helpers signer
 	bash tools/package-ivpack.sh
 	bash tools/verify-ivpacks.sh
 
