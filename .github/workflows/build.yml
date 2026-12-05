@@ -107,6 +107,11 @@ jobs:
             bash tools/verify-ivpacks.sh
           fi
 
+      - name: Index signed .ivpacks
+        run: |
+          python3 tools/gen-index.py --root . --platform "$(uname -m)-linux-musl" --release-tag "$GITHUB_REF_NAME" --check
+          cp codecpacks/index.json dist/index.json
+
       - name: Attest build provenance
         uses: actions/attest-build-provenance@v4
         with:

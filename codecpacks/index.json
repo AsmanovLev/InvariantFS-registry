@@ -558,6 +558,37 @@
       ]
     },
     {
+      "name": "ntfs",
+      "version": "1.1.0",
+      "pack_version": 1,
+      "algo": 20,
+      "codec_id": "INVFS_ALGO_NTFS",
+      "format_id": "ntfs",
+      "family": "container",
+      "category": "primary",
+      "priority": 100,
+      "type": "container",
+      "caps": [
+        "container",
+        "external"
+      ],
+      "provides": [
+        "container:ntfs",
+        "container"
+      ],
+      "replaces": [],
+      "conflicts": [],
+      "min_read": "0.7.0-rc11",
+      "depends": [],
+      "recommends": [],
+      "manifest": "codecpacks/ntfs/1.1.0/manifest",
+      "sha256": "codecpacks/ntfs/1.1.0/sha256",
+      "license": "GPL-2.0-only",
+      "sniff_ext": [
+        "ntfs"
+      ]
+    },
+    {
       "name": "p7z",
       "version": "1.0.0",
       "pack_version": 1,
