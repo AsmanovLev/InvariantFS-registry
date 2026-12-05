@@ -1,0 +1,47 @@
+# ntfs codecpack (WP16a/WP16b) — migrated to the WP60 registry manifest
+# format. NTFS filesystem image -> per-file members.
+#
+# Every non-resident unnamed $DATA stream of a plain user file becomes a
+# member (idx = the MFT record number); everything else — boot sectors,
+# the whole $MFT (fixup trailers included), $Bitmap/$LogFile/$Boot/
+# $BadClus/$Secure/$Upcase/$Extend, directory indexes, resident $DATA,
+# content slack and free space — is the recipe, verbatim. The pack is
+# SEEKABLE (the map command): reads splice recipe + member ranges and
+# never exec the helper.
+#
+# The pack decodes standard 64 KiB LZNT1 units on 4 KiB clusters and
+# uses MRL2 to describe disk bytes it can reproduce. Named or unsupported
+# streams and unreproduced bytes stay in the recipe. Proven zero ranges are elided.
+name = ntfs
+version = 1.1.0
+pack_version = 1
+min_read = 0.7.0-rc11
+license = GPL-2.0-only
+algo = 20
+codec_id = INVFS_ALGO_NTFS
+format_id = ntfs
+family = container
+category = primary
+priority = 100
+type = container
+caps = container|external
+provides = container:ntfs,container
+replaces =
+conflicts =
+dec_mem = 0
+generation = 1
+# "NTFS    " lives at offset 3 in the boot sector (after the jump EB 52 90)
+sniff.offset = 3
+sniff.magic = 4E5446532020202020
+sniff.ext = ntfs
+enumerate = bin/ntfs enumerate {in} {out}
+extract = bin/ntfs extract {in} {idx} {out}
+batch = bin/ntfs extract_batch {in} {dir} {out}
+strip = bin/ntfs strip {in} {out}
+rebuild = bin/ntfs rebuild {recipe} {dir} {out}
+# WP16b: the map command makes the pack SEEKABLE (CAP_SEEK).
+map = bin/ntfs map {in} {out}
+# The engine stamps this generation into v2 maps ahead of publication.
+decomp_gen = 1
+# estimate = sum(member usize) + 64 MiB (header-derived, never a trial run)
+estimate = bin/ntfs estimate {in}
